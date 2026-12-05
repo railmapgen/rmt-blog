@@ -10,11 +10,12 @@ html(lang=page.lang || config.language[0], data-theme="dark")
                     a.logo-link(href=url_for())
                         img(src=url_for(theme.logo) alt="logo")
                     include nav
-                main.container(id="main-content", tabindex="-1")
-                    block container
-                footer
-                    block pagination
-                    block copyright
+                .page-body
+                    main.container(id="main-content", tabindex="-1")
+                        block container
+                    footer
+                        block pagination
+                        block copyright
         
         a.back-to-top(href="#top", aria-label="返回顶部")
             svg(width="20", height="20", viewBox="0 0 20 20", fill="currentColor", aria-hidden="true")
