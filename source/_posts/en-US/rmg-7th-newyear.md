@@ -3,7 +3,7 @@ title: Drawing Seven Years, Welcoming the New Spring | 7th Anniversary & Lunar N
 date: 2026-02-10 00:00:00
 lang: en-US
 tags:
-  - RMG
+  - Rail Map Generator
   - New Year
   - Anniversary
 ---

@@ -3,7 +3,7 @@ menu:
   archive: 歸檔
   tags: 標籤
   categories: 分類
-  friends: 友鏈
+  friends: 友情連結
   about: 關於
   github: GitHub
   rss: RSS 訂閱
@@ -28,7 +28,7 @@ search:
   loading: 載入中...
 code:
   expand: 展開
-  fold: 折疊
+  fold: 收合
   copy: 複製
   copied: 已複製
   copy_failed: 複製失敗

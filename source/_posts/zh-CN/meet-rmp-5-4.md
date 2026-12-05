@@ -3,7 +3,7 @@ title: 遇见地铁线路图绘制器 5.4！
 date: 2026-04-03 00:00:00
 lang: zh-CN
 tags:
-  - RMP
+  - 地铁线路图绘制器
   - 更新
 ---
 
@@ -15,7 +15,7 @@ tags:
 
 ## 🎨 填充节点
 
-在线路图上绘制色块区域，用于表示公园、水域等地理要素。支持自定义颜色、透明度，以及内置的树木和水域图案。拖动角节点即可自由调整形状。
+在线路图上绘制色块区域，用于表示公园、水域等地理要素。支持自定义颜色、不透明度，以及内置的树木和水域图案。拖动角节点即可自由调整形状。
 
 <video src="/rmt-blog/images/rmp-5-4-fill-node.mp4" autoplay loop muted playsinline style="max-width: 100%;"></video>
 
@@ -31,7 +31,7 @@ tags:
 
 ## 🎛️ 线路样式选择面板
 
-现在线路样式可以在绘制线段前选择了，别忘了链接线段前在左侧面板确认喔。
+现在线路样式可以在绘制线段前选择了，别忘了连接线段前在左侧面板确认喔。
 
 ![线路样式选择面板](/rmt-blog/images/rmp-5-4-line-style-panel.png)
 
@@ -39,7 +39,7 @@ tags:
 
 ## 🔗 换乘信息自动填充
 
-当多条线路在同一站点交汇时，系统自动填充切换车站类型到换乘站并填充线路颜色。
+当多条线路在同一车站交汇时，系统自动填充切换车站类型到换乘站并填充线路颜色。
 
 <video src="/rmt-blog/images/rmp-5-4-transfer-autofill.mp4" autoplay loop muted playsinline style="max-width: 100%;"></video>
 
@@ -71,7 +71,7 @@ tags:
 
 ### 径向触摸菜单
 
-以站点为圆心的扇形弹出菜单，专为触屏交互设计。
+以车站为圆心的扇形弹出菜单，专为触屏交互设计。
 
 ![径向触摸菜单](/rmt-blog/images/rmp-5-4-radial-menu.jpeg)
 

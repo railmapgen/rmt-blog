@@ -23,12 +23,12 @@ nav:
 search:
   close: Close
   description: Enter keywords to search posts
-  results: Search Results
+  results: Search results
   no_results: No results found
   loading: Loading...
 code:
   expand: Expand
-  fold: Fold
+  fold: Collapse
   copy: Copy
   copied: Copied
   copy_failed: Copy failed
@@ -43,5 +43,5 @@ next: NEXT
 prev_post: PREV POST
 next_post: NEXT POST
 more: ...MORE
-translated: Translate · Original Link
+translated: Translate · Original link
 reply_to: Reply to
