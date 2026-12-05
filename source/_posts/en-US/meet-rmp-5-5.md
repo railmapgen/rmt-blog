@@ -9,6 +9,8 @@ tags:
 
 Rail Map Painter 5.5 is here! This update focuses on freer line drawing, more flexible style composition, favorite tools, reusable specific attributes, and a new set of line badges and regional style additions, making complex map editing smoother.
 
+<!-- more -->
+
 ---
 
 ## 🧭 Arbitrary Angle Segments
