@@ -10,6 +10,8 @@ tags:
 
 The Rail Map Painter Gallery keeps growing because of support from every contributor. New cities, new lines, and updated works all make the resource library more complete, and they help more users start drawing from existing templates.
 
+<!-- more -->
+
 Resource review, however, has always taken a lot of time and attention. A submission cannot be merged just because it looks close enough. It needs to be checked against the official network map, including station names, English spellings, route directions, opening status, and the reliability of reference links. Sometimes several update issues for the same city also need to be reviewed in chronological order. Because maintainer time is limited, many submissions could not be reviewed immediately and gradually became a backlog.
 
 Recently, as AI agents have become more capable, we started using a new way to handle this work. We organized a resource review Standard Operating Procedure for the Rail Map Painter Gallery, and began asking AI agents to assist according to that process: build the same-city queue, collect issues, pull requests, reference links, and updated maps, compare them with official maps, identify verifiable differences, and draft review conclusions and replies.

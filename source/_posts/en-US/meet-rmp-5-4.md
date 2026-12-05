@@ -9,6 +9,8 @@ tags:
 
 Rail Map Painter 5.4 is here! This update brings fill nodes, rotate & flip, a line style panel, automatic transfer info fill, three new city styles, and mobile experience improvements.
 
+<!-- more -->
+
 ---
 
 ## 🎨 Fill Nodes
