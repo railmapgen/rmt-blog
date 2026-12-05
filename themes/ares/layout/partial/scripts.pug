@@ -125,25 +125,55 @@ if theme.search && theme.search.enable
   //- Load Search Functionality JavaScript
   script(src=url_for('js/search.js'), defer)
 
-//- Back to Top Button JavaScript
+//- Back to Top Button & Vertical Reading Wheel Scroll JavaScript
 script.
   (function() {
     document.addEventListener('DOMContentLoaded', function() {
       const backToTopBtn = document.querySelector('.back-to-top');
-      
+      const pageBody = document.querySelector('.page-body');
+
+      const isVerticalMode = () => {
+        return Boolean(pageBody && window.getComputedStyle(pageBody).writingMode === 'vertical-rl');
+      };
+
+      if (pageBody) {
+        pageBody.addEventListener('wheel', function(event) {
+          if (!isVerticalMode() || event.ctrlKey) return;
+          if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+          const targetEl = event.target instanceof Element ? event.target : (event.target && event.target.parentElement);
+          const horizontalScroller = targetEl && targetEl.closest('figure.highlight, .post-content > table, .post .e-content > table');
+          if (horizontalScroller && horizontalScroller.scrollHeight > horizontalScroller.clientHeight) {
+            return;
+          }
+
+          let delta = event.deltaY;
+          if (event.deltaMode === 1) {
+            delta *= 40;
+          } else if (event.deltaMode === 2) {
+            delta *= pageBody.clientWidth;
+          }
+
+          event.preventDefault();
+          pageBody.scrollLeft -= delta;
+        }, { passive: false });
+      }
+
       if (!backToTopBtn) return;
-      
+
       const toggleButtonVisibility = () => {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const shouldShow = scrollTop > 200;
-        
+        const scrollOffset = isVerticalMode()
+          ? Math.abs(pageBody.scrollLeft)
+          : (window.pageYOffset || document.documentElement.scrollTop);
+        const shouldShow = scrollOffset > 200;
+
         if (shouldShow) {
           backToTopBtn.classList.add('is-visible');
         } else {
           backToTopBtn.classList.remove('is-visible');
         }
       };
-      
+
       let ticking = false;
       const handleScroll = () => {
         if (!ticking) {
@@ -154,18 +184,29 @@ script.
           ticking = true;
         }
       };
-      
+
       const scrollToTop = (event) => {
         event.preventDefault();
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
+        if (isVerticalMode()) {
+          pageBody.scrollTo({
+            left: 0,
+            behavior: 'smooth'
+          });
+        } else {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        }
       };
-      
+
       window.addEventListener('scroll', handleScroll);
+      window.addEventListener('resize', toggleButtonVisibility);
+      if (pageBody) {
+        pageBody.addEventListener('scroll', handleScroll);
+      }
       backToTopBtn.addEventListener('click', scrollToTop);
-      
+
       toggleButtonVisibility();
     });
   })();
