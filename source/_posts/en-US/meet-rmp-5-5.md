@@ -3,7 +3,7 @@ title: Meet Rail Map Painter 5.5!
 date: 2026-06-16 00:00:00
 lang: en-US
 tags:
-  - RMP
+  - Rail Map Painter
   - Update
 ---
 
@@ -47,7 +47,7 @@ The line style list now shows preview icons rendered from the actual styles. Bef
 
 ## 📋 Copy and Paste Specific Attributes
 
-The context menu now includes "Copy Specific Attributes" and "Paste Specific Attributes". Between stations of the same type, miscellaneous nodes of the same type, or lines using the same style, you can reuse only the specific attributes without changing names, positions, or other basic information.
+The context menu now includes "Copy specific attributes" and "Paste specific attributes". Between stations of the same type, miscellaneous nodes of the same type, or lines using the same style, you can reuse only the specific attributes without changing names, positions, or other basic information.
 
 <video src="/rmt-blog/images/rmp-5-5/copy-paste-specific-attrs.mp4" autoplay loop muted playsinline style="max-width: 100%;"></video>
 

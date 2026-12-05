@@ -3,7 +3,7 @@ title: Meet Rail Map Painter 5.4!
 date: 2026-04-03 00:00:00
 lang: en-US
 tags:
-  - RMP
+  - Rail Map Painter
   - Update
 ---
 

@@ -1,10 +1,10 @@
 menu:
   home: ホーム
-  archive: アーカイブ
-  tags: タグ
+  archive: 記事一覧
+  tags: 標記
   categories: 分類
-  friends: リンク集
-  about: について
+  friends: 接続先一覧
+  about: 概要
   github: GitHub
   rss: RSS
   portfolio: 作品集
@@ -18,28 +18,30 @@ nav:
     ja-JP: 日本語
     ko-KR: 한국어
     en-US: English
-  more: 更多
+  more: 詳細
   close: 閉じる
 search:
   close: 閉じる
-  description: キーワードを入力して記事を検索
+  description: 語句を入力して記事を検索
   results: 検索結果
   no_results: 検索結果が見つかりません
   loading: 読み込み中...
 code:
-  expand: 展開する
-  fold: 折りたたむ
-  copy: コピー
-  copied: コピー済み
-  copy_failed: コピーに失敗しました
-friendlinks: リンク集
-archive_title: アーカイブ
-tags_title: タグ
+  expand: 展開
+  fold: 折り畳む
+  copy: 複写
+  copied: 複写済み
+  copy_failed: 複写に失敗しました
+friendlinks: 接続先一覧
+archive_title: 記事一覧
+tags_title: 標記
+tag_page_description: "「%s」標記のすべての記事一覧"
 categories_title: 分類
+category_page_description: "「%s」分類のすべての記事一覧"
 prev: 前へ
 next: 次へ
-prev_post: 前の投稿
-next_post: 次の投稿
-more: ...もっと読む
-translated: 翻訳 · 原文リンク
+prev_post: 前の記事
+next_post: 次の記事
+more: ...続きを読む
+translated: 翻訳 · 原文接続先
 reply_to: 返信

@@ -3,7 +3,7 @@ title: 遇见地铁线路图绘制器 5.5！
 date: 2026-06-16 00:00:00
 lang: zh-CN
 tags:
-  - RMP
+  - 地铁线路图绘制器
   - 更新
 ---
 
@@ -23,7 +23,7 @@ tags:
 
 ## 🧱 通用线段样式
 
-新增“通用样式”，支持把多层线条叠加成一个线路样式。每一层都可以设置颜色、宽度、透明度、线帽、虚线长度和间隔，也可以复制、排序或删除，用来制作特殊线路、图例线或临时视觉方案都更方便。
+新增“通用样式”，支持把多层线条叠加成一个线路样式。每一层都可以设置颜色、宽度、不透明度、线端形状、虚线长度和间隔，也可以复制、排序或删除，用来制作特殊线路、图例线或临时视觉方案都更方便。
 
 <video src="/rmt-blog/images/rmp-5-5/generic-line-style.mp4" autoplay loop muted playsinline style="max-width: 100%;"></video>
 
@@ -65,7 +65,7 @@ tags:
 
 新增 JR East 新干线线路样式，可绘制带方向箭头质感的线路。它支持常见线段类型，并可配合终端装饰一起使用。
 
-![新干线样式占位图](/rmt-blog/images/rmp-5-5/shinkansen.png)
+![新干线样式](/rmt-blog/images/rmp-5-5/shinkansen.png)
 
 ---
 
@@ -73,17 +73,17 @@ tags:
 
 JR East 单色样式和网状图案样式新增终端装饰设置，可选择“终点”或“其他线区”等显示方式，并指定装饰显示在线段起点或终点。
 
-![JR East 终端装饰占位图1](/rmt-blog/images/rmp-5-5/jr-east-terminal-decoration-1.png)
+![JR East 终端装饰 1](/rmt-blog/images/rmp-5-5/jr-east-terminal-decoration-1.png)
 
-![JR East 终端装饰占位图2](/rmt-blog/images/rmp-5-5/jr-east-terminal-decoration-2.png)
+![JR East 终端装饰 2](/rmt-blog/images/rmp-5-5/jr-east-terminal-decoration-2.png)
 
 ---
 
-## 🚇 伦敦地铁线路标牌
+## 🚇 伦敦地铁线路标识
 
-新增伦敦地铁线路标牌节点，支持普通线路标牌与步行标牌。标牌可填写线路名、步行目标和距离，也可以堆叠多个项目，适合制作更接近伦敦图面风格的说明与换乘信息。
+新增伦敦地铁线路标识节点，支持普通线路标识与步行标识。标识可填写线路名、步行目标和距离，也可以堆叠多个项目，适合制作更接近伦敦图面风格的说明与换乘信息。
 
-![伦敦地铁线路标牌](/rmt-blog/images/rmp-5-5/london-tube-line-badge.png)
+![伦敦地铁线路标识](/rmt-blog/images/rmp-5-5/london-tube-line-badge.png)
 
 ---
 
@@ -91,7 +91,7 @@ JR East 单色样式和网状图案样式新增终端装饰设置，可选择“
 
 新增武汉轨道交通线路标识节点，同时武汉换乘站支持 3 线及以上换乘图标和换乘信息编辑。制作武汉风格线路图时，线路编号和换乘图形可以更完整地呈现。
 
-![武汉轨道交通标识占位图](/rmt-blog/images/rmp-5-5/wuhan-rt-badges.png)
+![武汉轨道交通标识](/rmt-blog/images/rmp-5-5/wuhan-rt-badges.png)
 
 ---
 
@@ -99,7 +99,7 @@ JR East 单色样式和网状图案样式新增终端装饰设置，可选择“
 
 新增深圳火车站、城际铁路、轮渡、有轨电车和机场设施图标，便于在深圳相关线路图中标注更多交通接驳信息。
 
-![深圳设施图标占位图](/rmt-blog/images/rmp-5-5/shenzhen-facilities.png)
+![深圳设施图标](/rmt-blog/images/rmp-5-5/shenzhen-facilities.png)
 
 ---
 
@@ -114,5 +114,5 @@ JR East 单色样式和网状图案样式新增终端装饰设置，可选择“
 - 广州地铁线路标识支持 APM 样式线框。
 - 北京地铁换乘图标更新并修正位置。
 - 长沙换乘站新增颜色翻转选项，并修正站名位置。
-- 优化画布拖拽、缩放、节点拖动、网格线与选中高亮等体验，触控板和移动端操作也更顺手。
+- 优化画布拖动、缩放、节点拖动、网格线与选中高亮等体验，触控板和移动端操作也更顺手。
 - 改进图片和 SVG 导出清理与 Safari 兼容性，并修复空画布、署名选项和特殊 SVG path 的导出问题。

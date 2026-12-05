@@ -3,7 +3,7 @@ title: Using AI Agents to Speed Up Resource Review for the Rail Map Painter Gall
 date: 2026-06-07 00:00:00
 lang: en-US
 tags:
-  - RMP
+  - Rail Map Painter
   - Gallery
   - AI
 ---
