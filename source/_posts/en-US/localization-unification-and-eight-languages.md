@@ -20,13 +20,11 @@ As Rail Map Toolkit grew to include more apps, translations built up over the ye
 
 This time, we gave all five existing languages a thorough polish—filling in missing translations, fixing long-standing mistranslations, and keeping app names and common actions consistent across the board:
 
-| Language | Key Improvements |
-|---|---|
-| Simplified Chinese | Standardized everyday terms and clearly separated context-dependent concepts such as railway `线路` vs. drawing `线段`, `平移` vs. `翻译`, and `风格` vs. `样式` |
-| Traditional Chinese (Hong Kong) | Aligned with Hong Kong usage and character forms—such as `轉乘`, `月台`, `上載`, and `產生器`—and standardized `路綫` vs. `線段` |
-| English | Unified sentence-case labels and buttons, kept British spelling consistent, and used full app names throughout |
-| Japanese | Filled in missing translations, smoothed out literal phrasing, and brought wording closer to natural Japanese and railway conventions |
-| Korean | Completed missing translations, fixed mistranslations, and standardized app names and common city spellings |
+- **Simplified Chinese**: Standardized everyday terms and clearly separated context-dependent concepts such as railway `线路` vs. drawing `线段`, `平移` vs. `翻译`, and `风格` vs. `样式`
+- **Traditional Chinese (Hong Kong)**: Aligned with Hong Kong usage and character forms—such as `轉乘`, `月台`, `上載`, and `產生器`—and standardized `路綫` vs. `線段`
+- **English**: Unified sentence-case labels and buttons, kept British spelling consistent, and used full app names throughout
+- **Japanese**: Filled in missing translations, smoothed out literal phrasing, and brought wording closer to natural Japanese and railway conventions
+- **Korean**: Completed missing translations, fixed mistranslations, and standardized app names and common city spellings
 
 We also published our shared [Localization Glossary](https://github.com/railmapgen/railmapgen.github.io/wiki/Localization-Glossary) as an open reference for future updates and community contributions.
 
