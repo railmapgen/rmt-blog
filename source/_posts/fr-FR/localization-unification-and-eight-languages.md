@@ -20,13 +20,11 @@ Au fil de l'arrivée de nouvelles applications, quelques incohérences s'étaien
 
 Nous avons donc passé les cinq langues existantes au peigne fin pour compléter les traductions manquantes, corriger les erreurs historiques et harmoniser les noms d'applications ainsi que les actions courantes :
 
-| Langue | Principales améliorations |
-|---|---|
-| Chinois simplifié | Harmonisation du vocabulaire courant et distinction claire selon le contexte entre ligne (« 线路 ») et segment (« 线段 »), translation (« 平移 ») et traduction (« 翻译 »), ou encore style global et local (« 风格 » / « 样式 ») |
-| Chinois traditionnel (Hong Kong) | Adaptation aux usages et graphies de Hong Kong (« 轉乘 », « 月台 », « 上載 », « 產生器 ») et distinction rigoureuse entre « 路綫 » et « 線段 » |
-| Anglais | Harmonisation de la casse des boutons et libellés, cohérence de l'orthographe britannique et utilisation des noms complets des applications |
-| Japonais | Ajout des traductions manquantes, suppression des calques trop littéraux et formulations plus naturelles pour le domaine ferroviaire |
-| Coréen | Ajout des traductions manquantes, correction des contresens et normalisation des noms d'applications et de villes |
+- **Chinois simplifié** : Harmonisation du vocabulaire courant et distinction claire selon le contexte entre ligne (« 线路 ») et segment (« 线段 »), translation (« 平移 ») et traduction (« 翻译 »), ou encore style global et local (« 风格 » / « 样式 »)
+- **Chinois traditionnel (Hong Kong)** : Adaptation aux usages et graphies de Hong Kong (« 轉乘 », « 月台 », « 上載 », « 產生器 ») et distinction rigoureuse entre « 路綫 » et « 線段 »
+- **Anglais** : Harmonisation de la casse des boutons et libellés, cohérence de l'orthographe britannique et utilisation des noms complets des applications
+- **Japonais** : Ajout des traductions manquantes, suppression des calques trop littéraux et formulations plus naturelles pour le domaine ferroviaire
+- **Coréen** : Ajout des traductions manquantes, correction des contresens et normalisation des noms d'applications et de villes
 
 Nous avons également publié un [glossaire de localisation](https://github.com/railmapgen/railmapgen.github.io/wiki/Localization-Glossary) ouvert afin de servir de référence pour les prochaines mises à jour et les contributions de la communauté.
 
