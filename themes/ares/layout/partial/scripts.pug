@@ -12,64 +12,7 @@ if ga
         | gtag('js', new Date());
         | gtag('config', '#{ga}');
 
-//- Snippet B: Main Body Script - Theme Switcher Logic
-script.
-  (function() {
-    document.addEventListener('DOMContentLoaded', function() {
-      const themeToggle = document.querySelector('.theme-toggle');
-      
-      if (!themeToggle) return;
-      
-      const getCurrentTheme = () => {
-        return document.documentElement.getAttribute('data-theme') || 'light';
-      };
-      
-      const updateUI = (theme) => {
-        const isDark = theme === 'dark';
-        themeToggle.setAttribute('aria-pressed', isDark.toString());
-      };
-      
-      const setTheme = (theme) => {
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
-        
-        const pageWrapper = document.getElementById('page-wrapper');
-        if (pageWrapper) {
-          pageWrapper.setAttribute('data-theme', theme);
-        }
-        
-        // Find and remove the temporary anti-flicker style tag if it exists.
-        // This ensures the main stylesheet takes full control after the initial load.
-        const antiFlickerStyle = document.getElementById('anti-flicker-style');
-        if (antiFlickerStyle) {
-          antiFlickerStyle.remove();
-        }
-        
-        localStorage.setItem('theme', theme);
-        updateUI(theme);
-      };
-      
-      const toggleTheme = () => {
-        const current = getCurrentTheme();
-        const newTheme = current === 'light' ? 'dark' : 'light';
-        setTheme(newTheme);
-      };
-      
-      updateUI(getCurrentTheme());
-      
-      themeToggle.addEventListener('click', toggleTheme);
-      
-      if (window.matchMedia) {
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        mediaQuery.addEventListener('change', function(e) {
-          if (!localStorage.getItem('theme')) {
-            const theme = e.matches ? 'dark' : 'light';
-            setTheme(theme);
-          }
-        });
-      }
-    });
-  })();
+//- Theme initialization and switching are handled in js/rmt-runtime.min.js (loaded in head.pug).
 
 //- Search Dialog Control - Minimal UI JavaScript (Separate from Search Logic)
 if theme.search && theme.search.enable
