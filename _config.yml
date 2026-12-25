@@ -14,6 +14,9 @@ language:
   - ja-JP
   - ko-KR
   - en-US
+  - fr-FR
+  - es-ES
+  - ru-RU
 timezone: 'Asia/Shanghai'
 
 # URL

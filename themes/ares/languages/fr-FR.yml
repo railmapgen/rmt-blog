@@ -1,0 +1,50 @@
+menu:
+  home: ACCUEIL
+  archive: ARCHIVES
+  tags: ÉTIQUETTES
+  categories: CATÉGORIES
+  friends: LIENS AMIS
+  about: À PROPOS
+  github: GITHUB
+  rss: RSS
+  portfolio: PORTFOLIO
+nav:
+  search: Rechercher
+  search_placeholder: Rechercher...
+  current_language: Français
+  languages:
+    zh-CN: 简体中文
+    zh-HK: 繁體中文
+    ja-JP: 日本語
+    ko-KR: 한국어
+    en-US: English
+    fr-FR: Français
+    es-ES: Español
+    ru-RU: Русский
+  more: PLUS
+  close: FERMER
+search:
+  close: Fermer
+  description: Saisissez des mots-clés pour rechercher des articles
+  results: Résultats de recherche
+  no_results: Aucun résultat trouvé
+  loading: Chargement...
+code:
+  expand: Déplier
+  fold: Replier
+  copy: Copier
+  copied: Copié
+  copy_failed: Échec de la copie
+friendlinks: Liens amis
+archive_title: Archives
+tags_title: Étiquettes
+tag_page_description: "Liste de tous les articles avec l'étiquette « %s »."
+categories_title: Catégories
+category_page_description: "Liste de tous les articles dans la catégorie « %s »."
+prev: PRÉC.
+next: SUIV.
+prev_post: ARTICLE PRÉCÉDENT
+next_post: ARTICLE SUIVANT
+more: ...LIRE LA SUITE
+translated: Traduction · Lien d'origine
+reply_to: Répondre à
