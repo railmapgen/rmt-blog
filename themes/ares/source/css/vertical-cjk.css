@@ -193,10 +193,6 @@ html[data-writing-mode="horizontal"] .writing-mode-label.label-to-vertical {
     display: none;
   }
 
-  html.rmt-embedded:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .nav-controls {
-    margin-top: auto;
-  }
-
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .nav-primary .nav-link,
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .language-toggle,
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .more-menu .more-toggle,
