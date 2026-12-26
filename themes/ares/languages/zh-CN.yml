@@ -23,6 +23,10 @@ nav:
     ru-RU: Русский
   more: 更多
   close: 关闭
+  switch_to_horizontal: 切换为横排
+  switch_to_vertical: 切换为竖排
+  writing_mode_horizontal: 横排
+  writing_mode_vertical: 竖排
 search:
   close: 关闭
   description: 输入关键词搜索文章

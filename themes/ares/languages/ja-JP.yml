@@ -23,6 +23,10 @@ nav:
     ru-RU: Русский
   more: 詳細
   close: 閉じる
+  switch_to_horizontal: 横書きに切替
+  switch_to_vertical: 縦書きに切替
+  writing_mode_horizontal: 横書き
+  writing_mode_vertical: 縦書き
 search:
   close: 閉じる
   description: 語句を入力して記事を検索

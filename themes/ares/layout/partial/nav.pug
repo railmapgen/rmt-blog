@@ -11,6 +11,9 @@ nav.site-nav
                         li.nav-item
                             +nav-link(item)
             
+            if ['zh-CN', 'zh-HK', 'ja-JP', 'ko-KR'].includes(page.lang || config.language[0])
+                +writing-mode-switcher()
+            
             if theme.nav.primary.buttons && theme.nav.primary.buttons.length
                 .nav-tools
                     each button in theme.nav.primary.buttons

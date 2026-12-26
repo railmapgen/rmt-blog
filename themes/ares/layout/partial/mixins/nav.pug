@@ -74,3 +74,16 @@ mixin theme-switcher()
                 +icon-moon()
             .theme-icon.sun-icon
                 +icon-sun()
+
+mixin writing-mode-switcher()
+    .writing-mode-switcher
+        button.writing-mode-toggle(
+            type="button"
+            aria-pressed="true"
+            aria-label=__('nav.switch_to_horizontal')
+            title=__('nav.switch_to_horizontal')
+            data-label-to-horizontal=__('nav.switch_to_horizontal')
+            data-label-to-vertical=__('nav.switch_to_vertical')
+        )
+            span.writing-mode-label.label-to-horizontal!= __('nav.writing_mode_horizontal')
+            span.writing-mode-label.label-to-vertical!= __('nav.writing_mode_vertical')

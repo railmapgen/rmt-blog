@@ -23,6 +23,10 @@ nav:
     ru-RU: Русский
   more: 더 보기
   close: 닫기
+  switch_to_horizontal: 가로쓰기로 전환
+  switch_to_vertical: 세로쓰기로 전환
+  writing_mode_horizontal: 가로쓰기
+  writing_mode_vertical: 세로쓰기
 search:
   close: 닫기
   description: 검색어를 입력하여 기사를 찾아보세요
