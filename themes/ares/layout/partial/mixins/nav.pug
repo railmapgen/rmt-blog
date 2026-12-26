@@ -85,7 +85,5 @@ mixin writing-mode-switcher()
             data-label-to-horizontal=__('nav.switch_to_horizontal')
             data-label-to-vertical=__('nav.switch_to_vertical')
         )
-            .writing-mode-icon.horizontal-icon
-                +icon-writing-horizontal()
-            .writing-mode-icon.vertical-icon
-                +icon-writing-vertical()
+            span.writing-mode-label.label-to-horizontal!= __('nav.writing_mode_horizontal')
+            span.writing-mode-label.label-to-vertical!= __('nav.writing_mode_vertical')

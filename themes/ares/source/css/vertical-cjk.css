@@ -15,66 +15,44 @@
   align-items: center;
 }
 
-.writing-mode-toggle {
-  position: relative;
+.site-nav .writing-mode-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
   color: var(--text-primary);
+  text-decoration: none;
+  font-size: var(--font-size-nav);
+  line-height: 1;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
   cursor: pointer;
-  overflow: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.writing-mode-toggle:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+.site-nav .writing-mode-toggle:hover {
   color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
-.writing-mode-toggle:focus {
+.site-nav .writing-mode-toggle:focus {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-.writing-mode-icon {
-  position: absolute;
-  width: 1rem;
-  height: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.writing-mode-label.label-to-vertical {
+  display: none;
 }
 
-.writing-mode-icon .icon {
-  width: 1rem;
-  height: 1rem;
+html[data-writing-mode="horizontal"] .writing-mode-label.label-to-horizontal {
+  display: none;
 }
 
-.writing-mode-icon.horizontal-icon {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.writing-mode-icon.vertical-icon {
-  opacity: 0;
-  transform: scale(0.75);
-}
-
-html[data-writing-mode="horizontal"] .writing-mode-icon.horizontal-icon {
-  opacity: 0;
-  transform: scale(0.75);
-}
-
-html[data-writing-mode="horizontal"] .writing-mode-icon.vertical-icon {
-  opacity: 1;
-  transform: scale(1);
+html[data-writing-mode="horizontal"] .writing-mode-label.label-to-vertical {
+  display: inline;
 }
 
 @media screen and (orientation: landscape) {
@@ -221,7 +199,8 @@ html[data-writing-mode="horizontal"] .writing-mode-icon.vertical-icon {
 
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .nav-primary .nav-link,
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .language-toggle,
-  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .more-menu .more-toggle {
+  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .more-menu .more-toggle,
+  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .writing-mode-toggle {
     writing-mode: vertical-rl;
     text-orientation: mixed;
     height: auto;
@@ -235,7 +214,8 @@ html[data-writing-mode="horizontal"] .writing-mode-icon.vertical-icon {
 
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .nav-primary .nav-link:hover,
   html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .language-toggle:hover,
-  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .more-menu .more-toggle:hover {
+  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .more-menu .more-toggle:hover,
+  html:is([lang="zh-CN"], [lang="zh-HK"], [lang="ja-JP"], [lang="ko-KR"]):not([data-writing-mode="horizontal"]) .site-nav .writing-mode-toggle:hover {
     border-bottom-color: transparent;
     border-left-color: var(--color-primary);
   }
