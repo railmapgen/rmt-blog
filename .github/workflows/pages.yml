@@ -1,3 +1,7 @@
+# Keep the artifact-based deployment pipeline instead of migrating to railmapgen/releaser
+# + releaser-org so railmapgen/rmt-blog stays on GitHub Actions Pages without a gh-pages branch.
+# The single built `github-pages` artifact is reused across GitHub Pages, Org (/www/rmt-blog),
+# GitLab Pages (PRD), and uat-railmapgen/rmt-blog (UAT), patching info.json per target instance.
 name: Pages
 
 on:
@@ -21,15 +25,19 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy_env: ${{ steps.meta.outputs.deploy_env }}
-
+      version: ${{ steps.meta.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v5
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # If your repository depends on submodule, please see: https://github.com/actions/checkout
           submodules: recursive
 
-      - uses: actions/setup-node@v6
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "22"
+          cache: npm
 
       - name: Install Dependencies
         run: npm ci
@@ -37,36 +45,252 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Resolve deploy metadata
+      - name: Resolve deploy metadata and write info.json
         id: meta
         shell: bash
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "push" ]; then
-            echo "deploy_env=PRD" >> "$GITHUB_OUTPUT"
+            DEPLOY_ENV="PRD"
           else
-            echo "deploy_env=${{ inputs.auto_deploy }}" >> "$GITHUB_OUTPUT"
+            DEPLOY_ENV="${{ inputs.auto_deploy }}"
           fi
           SHORT_SHA="$(git rev-parse --short HEAD)"
-          echo "version=0.0.0.${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          VERSION="0.0.0.${SHORT_SHA}"
 
-      - name: Release
-        if: ${{ steps.meta.outputs.deploy_env == 'UAT' || steps.meta.outputs.deploy_env == 'PRD' }}
-        uses: railmapgen/releaser@main
+          echo "deploy_env=${DEPLOY_ENV}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          if [ "${DEPLOY_ENV}" = "PRD" ] || [ "${DEPLOY_ENV}" = "UAT" ]; then
+            cat > public/info.json <<EOF
+          {
+            "component": "rmt-blog",
+            "version": "${VERSION}",
+            "environment": "${DEPLOY_ENV}",
+            "instance": "GitHub"
+          }
+          EOF
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          app_name: rmt-blog
-          version: ${{ steps.meta.outputs.version }}
-          environment: ${{ steps.meta.outputs.deploy_env }}
-          dist: public
-          github_token: ${{ secrets.RMG_BUILD_AND_RELEASE }}
-          gitlab_token: ${{ secrets.GITLAB_RELEASE }}
+          path: ./public
 
-  release-org:
+  deploy-pages:
     needs: build
-    if: ${{ success() && needs.build.outputs.deploy_env == 'PRD' }}
-    runs-on: self-hosted
+    if: ${{ success() && needs.build.outputs.deploy_env == 'PRD' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Release Org
-        uses: railmapgen/releaser-org@main
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-org:
+    needs: build
+    if: ${{ success() && needs.build.outputs.deploy_env == 'PRD' && github.ref == 'refs/heads/main' }}
+    runs-on: self-hosted
+    permissions:
+      contents: read
+    steps:
+      - name: Prepare temp directories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DOWNLOAD_DIR="$RUNNER_TEMP/rmt-blog-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-public-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          STAGING_DIR="/www/.rmt-blog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+          rm -rf "$DOWNLOAD_DIR" "$EXTRACT_DIR" "$STAGING_DIR"
+          mkdir -p "$DOWNLOAD_DIR" "$EXTRACT_DIR"
+
+      - name: Download pages artifact
+        uses: actions/download-artifact@v4
         with:
-          app_name: rmt-blog
+          name: github-pages
+          path: ${{ runner.temp }}/rmt-blog-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Extract pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DOWNLOAD_DIR="$RUNNER_TEMP/rmt-blog-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-public-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+          test -f "$DOWNLOAD_DIR/artifact.tar"
+          tar -xf "$DOWNLOAD_DIR/artifact.tar" -C "$EXTRACT_DIR"
+
+      - name: Deploy to /www/rmt-blog
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-public-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          STAGING_DIR="/www/.rmt-blog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          TARGET_DIR="/www/rmt-blog"
+
+          mkdir -p "$STAGING_DIR"
+          cp -a "$EXTRACT_DIR"/. "$STAGING_DIR"/
+          cat > "$STAGING_DIR/info.json" <<EOF
+          {
+            "component": "rmt-blog",
+            "version": "${VERSION}",
+            "environment": "PRD",
+            "instance": "Org"
+          }
+          EOF
+          chown -R www-data:www-data "$STAGING_DIR"
+          rm -rf "$TARGET_DIR"
+          mv "$STAGING_DIR" "$TARGET_DIR"
+
+      - name: Cleanup
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DOWNLOAD_DIR="$RUNNER_TEMP/rmt-blog-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-public-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          STAGING_DIR="/www/.rmt-blog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+          rm -rf "$DOWNLOAD_DIR" "$EXTRACT_DIR" "$STAGING_DIR"
+
+  deploy-gitlab:
+    needs: build
+    if: ${{ success() && needs.build.outputs.deploy_env == 'PRD' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/rmt-blog-gitlab-pages
+
+      - name: Deploy to GitLab Pages
+        shell: bash
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_RELEASE }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          DOWNLOAD_DIR="$RUNNER_TEMP/rmt-blog-gitlab-pages"
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-gitlab-public"
+          TARGET_DIR="$RUNNER_TEMP/rmt-blog-gitlab-repo"
+
+          rm -rf "$EXTRACT_DIR" "$TARGET_DIR"
+          mkdir -p "$EXTRACT_DIR"
+
+          test -f "$DOWNLOAD_DIR/artifact.tar"
+          tar -xf "$DOWNLOAD_DIR/artifact.tar" -C "$EXTRACT_DIR"
+
+          git clone --depth 1 "https://chitowong:${GITLAB_TOKEN}@gitlab.com/railmapgen/rmt-blog.git" "$TARGET_DIR"
+          cd "$TARGET_DIR"
+          git checkout -B main
+
+          rm -rf public
+          mkdir -p public
+          cp -a "$EXTRACT_DIR"/. public/
+
+          cat > public/info.json <<EOF
+          {
+            "component": "rmt-blog",
+            "version": "${VERSION}",
+            "environment": "PRD",
+            "instance": "GitLab"
+          }
+          EOF
+
+          cat > .gitlab-ci.yml <<'EOF'
+          pages:
+            stage: deploy
+            script:
+              - echo "Do nothing"
+            artifacts:
+              paths:
+                - public
+            only:
+              - main
+          EOF
+
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Release version ${VERSION} to GitLab"
+            git push -u origin main
+          else
+            echo "No changes to deploy to GitLab."
+          fi
+
+  deploy-uat:
+    needs: build
+    if: ${{ success() && needs.build.outputs.deploy_env == 'UAT' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/rmt-blog-uat-pages
+
+      - name: Checkout UAT target repo
+        uses: actions/checkout@v5
+        with:
+          repository: uat-railmapgen/rmt-blog
+          ref: gh-pages
+          token: ${{ secrets.RMG_BUILD_AND_RELEASE }}
+          path: uat-target
+
+      - name: Deploy to UAT GitHub Pages
+        shell: bash
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          DOWNLOAD_DIR="$RUNNER_TEMP/rmt-blog-uat-pages"
+          EXTRACT_DIR="$RUNNER_TEMP/rmt-blog-uat-public"
+
+          rm -rf "$EXTRACT_DIR"
+          mkdir -p "$EXTRACT_DIR"
+
+          test -f "$DOWNLOAD_DIR/artifact.tar"
+          tar -xf "$DOWNLOAD_DIR/artifact.tar" -C "$EXTRACT_DIR"
+
+          find uat-target -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$EXTRACT_DIR"/. uat-target/
+          touch uat-target/.nojekyll
+          cat > uat-target/info.json <<EOF
+          {
+            "component": "rmt-blog",
+            "version": "${VERSION}",
+            "environment": "UAT",
+            "instance": "GitHub"
+          }
+          EOF
+
+          cd uat-target
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Release version ${VERSION} to UAT"
+            git push origin gh-pages
+          else
+            echo "No changes to deploy to UAT."
+          fi
