@@ -23,6 +23,8 @@ nav:
     ru-RU: Русский
   more: 更多
   close: 關閉
+  switch_to_horizontal: 切換為橫排
+  switch_to_vertical: 切換為直排
 search:
   close: 關閉
   description: 輸入關鍵字搜尋文章

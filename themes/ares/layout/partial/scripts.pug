@@ -68,16 +68,62 @@ if theme.search && theme.search.enable
   //- Load Search Functionality JavaScript
   script(src=url_for('js/search.js'), defer)
 
-//- Back to Top Button & Vertical Reading Wheel Scroll JavaScript
+//- Back to Top Button, Vertical Reading Wheel Scroll & Writing Mode Toggle JavaScript
 script.
   (function() {
     document.addEventListener('DOMContentLoaded', function() {
       const backToTopBtn = document.querySelector('.back-to-top');
       const pageBody = document.querySelector('.page-body');
+      const writingModeToggle = document.querySelector('.writing-mode-toggle');
 
       const isVerticalMode = () => {
         return Boolean(pageBody && window.getComputedStyle(pageBody).writingMode === 'vertical-rl');
       };
+
+      const toggleButtonVisibility = () => {
+        if (!backToTopBtn) return;
+        const scrollOffset = isVerticalMode()
+          ? Math.abs(pageBody.scrollLeft)
+          : (window.pageYOffset || document.documentElement.scrollTop);
+        const shouldShow = scrollOffset > 200;
+
+        if (shouldShow) {
+          backToTopBtn.classList.add('is-visible');
+        } else {
+          backToTopBtn.classList.remove('is-visible');
+        }
+      };
+
+      const syncWritingModeButton = () => {
+        if (!writingModeToggle) return;
+        const isVertical = document.documentElement.getAttribute('data-writing-mode') !== 'horizontal';
+        const label = isVertical
+          ? writingModeToggle.getAttribute('data-label-to-horizontal')
+          : writingModeToggle.getAttribute('data-label-to-vertical');
+        writingModeToggle.setAttribute('aria-pressed', isVertical.toString());
+        if (label) {
+          writingModeToggle.setAttribute('aria-label', label);
+          writingModeToggle.setAttribute('title', label);
+        }
+      };
+
+      if (writingModeToggle) {
+        syncWritingModeButton();
+        writingModeToggle.addEventListener('click', () => {
+          const isVertical = document.documentElement.getAttribute('data-writing-mode') !== 'horizontal';
+          const nextMode = isVertical ? 'horizontal' : 'vertical';
+          document.documentElement.setAttribute('data-writing-mode', nextMode);
+          try {
+            localStorage.setItem('writing-mode', nextMode);
+          } catch (e) {}
+          syncWritingModeButton();
+          if (pageBody) {
+            pageBody.scrollLeft = 0;
+          }
+          window.scrollTo(0, 0);
+          toggleButtonVisibility();
+        });
+      }
 
       if (pageBody) {
         pageBody.addEventListener('wheel', function(event) {
@@ -103,19 +149,6 @@ script.
       }
 
       if (!backToTopBtn) return;
-
-      const toggleButtonVisibility = () => {
-        const scrollOffset = isVerticalMode()
-          ? Math.abs(pageBody.scrollLeft)
-          : (window.pageYOffset || document.documentElement.scrollTop);
-        const shouldShow = scrollOffset > 200;
-
-        if (shouldShow) {
-          backToTopBtn.classList.add('is-visible');
-        } else {
-          backToTopBtn.classList.remove('is-visible');
-        }
-      };
 
       let ticking = false;
       const handleScroll = () => {

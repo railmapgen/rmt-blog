@@ -26,6 +26,9 @@ nav.site-nav
                     button.search-toggle(type="button", aria-label=__('nav.search'), title=__('nav.search'))
                         +icon-search()
                 
+                if ['zh-CN', 'zh-HK', 'ja-JP', 'ko-KR'].includes(page.lang || config.language[0])
+                    +writing-mode-switcher()
+                
                 +theme-switcher()
                 
                 details.mobile-menu-details.hidden-desktop

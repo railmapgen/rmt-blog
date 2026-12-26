@@ -60,6 +60,17 @@ link(rel="stylesheet", href=url_for("css/ares.css"))
 link(rel="stylesheet", href=url_for("css/custom.css"))
 link(rel="stylesheet", href=url_for("css/vertical-cjk.css"))
 
+if ['zh-CN', 'zh-HK', 'ja-JP', 'ko-KR'].includes(page.lang || config.language[0])
+    script.
+      (function() {
+        try {
+          var saved = localStorage.getItem('writing-mode');
+          if (saved === 'horizontal' || saved === 'vertical') {
+            document.documentElement.setAttribute('data-writing-mode', saved);
+          }
+        } catch (e) {}
+      })();
+
 //- 条件加载webmention动态脚本
 if config.webmention && config.webmention.enable && config.webmention.mode && config.webmention.mode !== 'static'
     script(src=url_for("js/purify.min.js"), defer)
