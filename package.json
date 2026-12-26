@@ -3,11 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build:runtime": "node runtime/build-runtime.mjs",
-    "build": "npm run build:runtime && hexo generate",
+    "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "npm run build:runtime && hexo server"
+    "server": "hexo server"
   },
   "hexo": {
     "version": "8.1.2"

@@ -6,4 +6,3 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
-themes/ares/source/js/rmt-runtime.min.js
