@@ -6,8 +6,10 @@ html(lang=page.lang || config.language[0], data-theme="dark")
         div#page-wrapper
             a.skip-link(href="#main-content") 跳到主要内容
             .wrap
-                header
-                    a.logo-link(href=url_for())
+                - var currentLang = page.lang || config.language[0]
+                - var logoHomePath = currentLang === theme.default_lang ? '/' : `/${currentLang}/`
+                header.rm-window__header
+                    a.logo-link(href=url_for(logoHomePath))
                         img(src=url_for(theme.logo) alt="logo")
                     include nav
                 .page-body

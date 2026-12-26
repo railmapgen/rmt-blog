@@ -1,3 +1,8 @@
+html.rmt-embedded .language-menu,
+html.rmt-embedded .theme-switcher {
+  display: none;
+}
+
 @media screen and (orientation: landscape) {
   .wrap {
     width: min(100%, max(50%, 700px));
